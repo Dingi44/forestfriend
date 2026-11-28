@@ -1,14 +1,14 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { StyleSheet, Text, View, Image, ScrollView, ImageBackground, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { Ionicons } from '@expo/vector-icons'; 
+import { useLocalSearchParams } from 'expo-router';
+import { StyleSheet, Text, View, Image, ScrollView, ImageBackground, ActivityIndicator } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useEffect, useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import treeSplashImg from "../assets/images/background.png";
 import EXPLORE_IMAGES from '@/constants/ExploreImages';
+import BackButton, { useContentTop } from '@/components/BackButton';
 
 export default function TreeDetailsScreen() {
-    const router = useRouter();
+    const contentTop = useContentTop();
     const params = useLocalSearchParams();
 
     let tree = {};
@@ -54,12 +54,9 @@ export default function TreeDetailsScreen() {
                 {/* Gradient Overlay */}
                 <LinearGradient colors={['rgba(0,0,0,0.7)', 'transparent']} style={styles.overlay} />
 
-                {/* Back Button */}
-                <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-                    <Ionicons name="arrow-back" size={30} color="white" />
-                </TouchableOpacity>
+                <BackButton />
 
-                <ScrollView contentContainerStyle={styles.scrollContainer}>
+                <ScrollView contentContainerStyle={[styles.scrollContainer, { paddingTop: contentTop }]}>
                     <Text style={styles.title}>{tree.title}</Text>
                     
                     {/* Tree Image */}
@@ -69,14 +66,14 @@ export default function TreeDetailsScreen() {
 
                     {/* Tree Info Card */}
                     <View style={styles.infoBox}>
-                        <Text style={styles.infoText}>📍 Location: <Text style={styles.highlight}>{tree.location ?? "Unknown"}</Text></Text>
-                        <Text style={styles.infoText}>🌱 Level: <Text style={styles.highlight}>{tree.level ?? "1"}</Text></Text>
-                        <Text style={styles.infoText}>📅 Plant Date: <Text style={styles.highlight}>{tree.date ?? "Unknown"}</Text></Text>
+                        <Text style={styles.infoText}>Location: <Text style={styles.highlight}>{tree.location ?? "Unknown"}</Text></Text>
+                        <Text style={styles.infoText}>Level: <Text style={styles.highlight}>{tree.level ?? "1"}</Text></Text>
+                        <Text style={styles.infoText}>Plant date: <Text style={styles.highlight}>{tree.date ?? "Unknown"}</Text></Text>
                     </View>
 
                     {/* Map View */}
                     {loading ? (
-                        <ActivityIndicator size="large" color="#6FCF8C" style={styles.loadingIndicator} />
+                        <ActivityIndicator size="large" color="#6F8C9D" style={styles.loadingIndicator} />
                     ) : location ? (
                         <MapView 
                             style={styles.map}
@@ -85,7 +82,7 @@ export default function TreeDetailsScreen() {
                             <Marker coordinate={location} title={tree.title} description={tree.location} />
                         </MapView>
                     ) : (
-                        <Text style={styles.mapError}>🌍 Location unavailable</Text>
+                        <Text style={styles.mapError}>Location unavailable</Text>
                     )}
                 </ScrollView>
             </ImageBackground>
@@ -166,18 +163,8 @@ const styles = StyleSheet.create({
     },
 
     loadingIndicator: { 
-        marginTop: 20 
-    },
-
-    // Back Button Styling
-    backButton: {
-        position: 'absolute',
-        top: 50,
-        left: 20,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        padding: 10,
-        borderRadius: 50,
-        zIndex: 10,
+        marginTop: 20, 
+        marginBottom: 20
     },
 });
 

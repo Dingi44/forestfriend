@@ -53,11 +53,11 @@ export default function TabLayout() {
       /> */}
     
      <Tabs.Screen 
-  name="tree-encyclopedia"
-  options={{ 
-    title: 'Encyclopedia', 
-    headerShown: false, 
-    tabBarIcon: ({ color }) => <Ionicons name="book-outline" size={24} color={color} /> 
+  name="plant-encyclopedia"
+  options={{
+    title: 'Plants',
+    headerShown: false,
+    tabBarIcon: ({ color }) => <Ionicons name="leaf-outline" size={24} color={color} />
   }}
 /> 
 

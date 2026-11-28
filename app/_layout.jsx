@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import * as Font from 'expo-font';
 import { useColorScheme } from '../hooks/useColorScheme';
-import { DarkTheme, DefaultTheme } from '@react-navigation/native';
+import { GameProvider } from '../context/GameContext';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -29,14 +29,14 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <GameProvider>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="index" options={{ title: "Home" }} />
         <Stack.Screen name="sign-in" options={{ title: "Log In" }} />
         <Stack.Screen name="+not-found" />
       </Stack>
-      <StatusBar style="auto" />
-    </>
+      <StatusBar style="light" />
+    </GameProvider>
   );
 }

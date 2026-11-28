@@ -9,11 +9,11 @@ const WelcomeScreen = () => {
     <View style={styles.container}>
       <ImageBackground source={forestSplashImg} resizeMode="cover" style={styles.image}>
         <View style={styles.overlay}>
-          <Text style={styles.title}>🌿 Welcome to Forest Friend! 🌳</Text>
+          <Text style={styles.title}>Forest Friend</Text>
           <Text style={styles.subtitle}>
-            🌍 Restoring Nature, One Tree at a Time. 🌱{"\n"}
-            Every tree you plant is a step toward a healthier planet.{"\n"}
-            Join the mission. Start planting today!
+            Do real eco actions and prove them.{"\n"}
+            Grow your tree, keep your streak{"\n"}
+            and climb the quiz league.
           </Text>
 
           <Link href="/sign-in" asChild>

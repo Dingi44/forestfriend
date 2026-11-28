@@ -4,9 +4,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { EXPLORE_ITEMS } from '@/constants/ExploreItems';
 import EXPLORE_IMAGES from '@/constants/ExploreImages';
 import treeSplashImg from "../../assets/images/background.png";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function ExploreScreen() {
     const router = useRouter();
+    const insets = useSafeAreaInsets();
 
     return (
         <View style={styles.container}>
@@ -15,14 +17,14 @@ export default function ExploreScreen() {
                 <LinearGradient colors={['rgba(0,0,0,0.7)', 'transparent']} style={styles.overlay} />
 
                 
-                <Text style={styles.title}>🌍 Explore Trees</Text>
+                <Text style={[styles.title, { marginTop: insets.top + 16 }]}>Explore Trees</Text>
 
                 
                 <FlatList
                     data={EXPLORE_ITEMS}
                     keyExtractor={(item) => item.id.toString()}
                     ItemSeparatorComponent={<View style={styles.separator} />}
-                    ListEmptyComponent={<Text style={styles.emptyMessage}>No trees to explore yet! 🌱</Text>}
+                    ListEmptyComponent={<Text style={styles.emptyMessage}>No trees to explore yet.</Text>}
                     renderItem={({ item }) => (
                         <TouchableOpacity 
                             onPress={() => {
@@ -65,7 +67,6 @@ const styles = StyleSheet.create({
     },
 
     title: { 
-        marginTop:75,
         fontSize: 42, 
         fontWeight: 'bold', 
         color: '#fff', 

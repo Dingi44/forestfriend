@@ -1,15 +1,14 @@
 {
-  "name": "ForestFriend", 
-  "displayName": "Forest Friend", 
+  "name": "ForestFriend",
+  "displayName": "Forest Friend",
   "expo": {
-    "name": "ForestFriend", 
+    "name": "ForestFriend",
     "slug": "FORESTFRIEND",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/tree-icon.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
     },
@@ -34,6 +33,29 @@
           "imageWidth": 200,
           "resizeMode": "cover",
           "backgroundColor": "#000000"
+        }
+      ],
+      "expo-font",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-audio",
+      "expo-asset",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Forest Friend uses your camera to snap proof of your eco quests."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Forest Friend uses your location to track walk/bike quests and stamp your proof photos."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Forest Friend uses motion sensors to count your steps and reps for quests."
         }
       ]
     ],
